@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151b17">
+<title>NOVA Personal OS</title>
+<style>
+:root{color-scheme:dark;--bg:#151b17;--panel:#202b23;--ink:#e5eadc;--muted:#a2ae9b;--line:#687866;--accent:#d5e0c9;--shadow:#0a100c}
+:root.light{color-scheme:light;--bg:#e9e8dc;--panel:#b8c5a8;--ink:#20271d;--muted:#687361;--line:#65705b;--accent:#263321;--shadow:#263321}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;transition:background .2s,color .2s}
+.app{max-width:480px;margin:auto;min-height:100svh;padding:18px 18px calc(30px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 30px;font:11px monospace;letter-spacing:3px;color:var(--muted)}
+button,a{font:inherit}button{cursor:pointer}
+.theme{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:22px;padding:9px 12px;font:11px monospace;letter-spacing:1px}
+.screen{display:none}.screen.active{display:block}
+.kicker,.label{font:10px monospace;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(42px,11vw,58px);line-height:.98;font-weight:400;letter-spacing:-2px;margin:14px 0}
+.sub{font:13px monospace;line-height:1.7;letter-spacing:.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:28px 0}
+.tile{display:flex;min-height:145px;flex-direction:column;justify-content:space-between;text-align:left;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:22px;padding:17px;box-shadow:4px 5px 0 var(--shadow);text-decoration:none}
+.tile:active,.action:active{transform:translateY(2px);box-shadow:1px 2px 0 var(--shadow)}
+.ico{font-size:26px}.tile b{font:12px monospace;letter-spacing:1.2px}.tile small{font:10px monospace;letter-spacing:1px;line-height:1.6;color:var(--muted)}
+.note,.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:20px;margin:24px 0;box-shadow:4px 5px 0 var(--shadow)}
+.note .big{font-size:36px;margin:16px 0 8px}
+.back{border:0;background:none;color:var(--muted);padding:0;margin:0 0 24px;font:12px monospace;letter-spacing:1px}
+input,select{display:block;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:14px;margin:8px 0 17px;font:14px monospace;min-height:48px}
+.action{border:1px solid var(--accent);background:var(--accent);color:var(--bg);border-radius:12px;padding:14px 16px;font:11px monospace;letter-spacing:1px;text-transform:uppercase;box-shadow:2px 3px 0 var(--shadow)}
+.outline{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.result{border-top:1px dashed var(--line);padding-top:15px;margin-top:17px;font:12px monospace;line-height:1.8;overflow-wrap:anywhere}
+.big{font:36px Georgia,serif;line-height:1.15;margin:12px 0}
+.hint{font:10px monospace;line-height:1.7;color:var(--muted)}
+footer{text-align:center;margin:34px 0 8px;color:var(--muted);font:9px monospace;letter-spacing:2px}
+@media(max-width:350px){.app{padding:14px}.grid{gap:9px}.tile{padding:13px;min-height:132px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><span>N O V A</span><span id="clock">--:--</span><button class="theme" id="themeToggle" type="button">☼ LIGHT MODE</button></header>
+
+<section class="screen active" id="home">
+<div class="kicker">PERSONAL OPERATING SPACE</div>
+<h1 id="welcome">Your day,<br>your way.</h1>
+<p class="sub" id="dreamText">A little space for big plans.</p>
+<nav class="grid">
+<a class="tile" href="#meetings"><span class="ico">⌖</span><b>MEETINGS</b><small>ONLINE / OFFLINE<br>RANDOM PLACES</small></a>
+<a class="tile" href="#tracker"><span class="ico">◷</span><b>TIME TRACKER</b><small>START · END<br>HOURS · MINUTES · SECONDS</small></a>
+<a class="tile" href="#currency"><span class="ico">⇄</span><b>CURRENCY</b><small>INR TO WORLD<br>LIVE EXCHANGE RATES</small></a>
+<a class="tile" href="#profile"><span class="ico">✳</span><b>NAME & DREAM</b><small>YOUR PROFILE<br>YOUR DIRECTION</small></a>
+</nav>
+<div class="note"><div class="label">TODAY'S NOTE</div><div class="big" id="dailyNote">Make today count.</div><div class="hint">Small steps. Clear direction.</div></div>
+<footer>NOVA PERSONAL OS · BUILT FOR YOUR DAY</footer>
+</section>
+
+<section class="screen" id="profile">
+<button class="back" data-home>← BACK TO HOME</button><div class="kicker">YOUR IDENTITY</div><h1>Name<br>& dream.</h1>
+<div class="panel"><label class="label" for="firstName">FIRST NAME</label><input id="firstName" maxlength="30" placeholder="Enter your first name"><label class="label" for="myDream">YOUR DREAM</label><input id="myDream" maxlength="90" placeholder="What are you working towards?"><button class="action" id="saveProfile">SAVE PROFILE ↗</button><div class="result" id="profileMsg">Your name and dream will appear on your home screen.</div></div>
+</section>
+
+<section class="screen" id="meetings">
+<button class="back" data-home>← BACK TO HOME</button><div class="kicker">MEETING ROOM</div><h1>Where are<br>we meeting?</h1>
+<div class="panel"><div class="label">CHOOSE MEETING TYPE</div><div class="row" style="margin:14px 0"><button class="action" id="onlineBtn">ONLINE</button><button class="action outline" id="offlineBtn">OFFLINE</button></div>
+ <div id="companyPicker" style="display:none"><label class="label" for="companySelect">MEETING WITH</label><select id="companySelect"><option value="Tesla">Tesla</option><option value="SpaceX">SpaceX</option><option value="Google">Google</option><option value="Microsoft">Microsoft</option><option value="Apple">Apple</option><option value="Amazon">Amazon</option><option value="NVIDIA">NVIDIA</option><option value="Samsung">Samsung</option><option value="OpenAI">OpenAI</option><option value="Blue Origin">Blue Origin</option></select><button class="action" id="showMeetingBtn">CREATE MEETING ↗</button></div>
+ <div class="result" id="meetingResult">Choose a meeting type to begin.</div></div>
+ <p class="hint">Offline locations are shuffled. A place will not repeat until every place in the list has appeared.</p>
+ <p class="hint">Company meeting entries are for planning/demo use and do not imply an actual meeting or partnership.</p>
+</section>
+
+<section class="screen" id="tracker">
+<button class="back" data-home>← BACK TO HOME</button><div class="kicker">DAILY TIME TRACKER</div><h1>Time well<br>spent.</h1>
+<div class="panel"><label class="label" for="startTime">START DATE & TIME</label><input id="startTime" type="datetime-local"><label class="label" for="endTime">END DATE & TIME</label><input id="endTime" type="datetime-local"><button class="action" id="calculateBtn">CALCULATE TIME ↗</button><div class="result" id="timeResult">Select start and end times. Total duration will be shown down to the second.</div></div>
+</section>
+
+<section class="screen" id="currency">
+<button class="back" data-home>← BACK TO HOME</button><div class="kicker">WORLD CURRENCY</div><h1>Exchange<br>your value.</h1>
+<div class="panel"><label class="label" for="inrAmount">AMOUNT IN INR (₹)</label><input id="inrAmount" type="number" min="0" step="any" value="10" inputmode="decimal"><label class="label" for="targetCurrency">CONVERT TO</label><select id="targetCurrency"><option value="USD">USD · US Dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · Pound Sterling</option><option value="AED">AED · UAE Dirham</option><option value="JPY">JPY · Japanese Yen</option><option value="CNY">CNY · Chinese Yuan</option><option value="CAD">CAD · Canadian Dollar</option><option value="AUD">AUD · Australian Dollar</option><option value="CHF">CHF · Swiss Franc</option><option value="SGD">SGD · Singapore Dollar</option><option value="SAR">SAR · Saudi Riyal</option><option value="KRW">KRW · South Korean Won</option></select><button class="action" id="convertBtn">CONVERT ↗</button><div class="result" id="currencyResult">Enter an amount and select a currency, then tap convert.</div></div>
+<p class="hint">Internet connection required for current exchange rates. Rates are indicative and may differ from bank rates.</p>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const screens=Array.from(document.querySelectorAll('.screen'));
+function route(){let id=(location.hash||'#home').slice(1);if(!screens.some(s=>s.id===id))id='home';screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>location.hash='#home'));
+function updateClock(){ $('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); }
+updateClock();setInterval(updateClock,15000);
+const root=document.documentElement;
+function setTheme(dark){root.classList.toggle('light',!dark);$('themeToggle').textContent=dark?'☼ LIGHT MODE':'☾ DARK MODE';try{localStorage.setItem('nova-theme',dark?'dark':'light')}catch(e){}}
+let dark=true;try{dark=localStorage.getItem('nova-theme')!=='light'}catch(e){}setTheme(dark);
+$('themeToggle').addEventListener('click',()=>{dark=!root.classList.contains('light');setTheme(dark)});
+function loadProfile(){let n='',d='';try{n=localStorage.getItem('nova-name')||'';d=localStorage.getItem('nova-dream')||''}catch(e){}$('firstName').value=n;$('myDream').value=d;$('welcome').innerHTML=n?'Hello,<br>'+safe(n)+'.':'Your day,<br>your way.';$('dreamText').textContent=d||'A little space for big plans.'}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+loadProfile();
+$('saveProfile').addEventListener('click',()=>{let n=$('firstName').value.trim(),d=$('myDream').value.trim();if(!n){$('profileMsg').textContent='Please enter your first name first.';return}try{localStorage.setItem('nova-name',n);localStorage.setItem('nova-dream',d)}catch(e){}loadProfile();$('profileMsg').textContent='Profile saved successfully.';});
+const places=['Kyoto, Japan','Reykjavík, Iceland','Cape Town, South Africa','Lisbon, Portugal','Seoul, South Korea','Vancouver, Canada','Marrakech, Morocco','Queenstown, New Zealand','Helsinki, Finland','Jaipur, India','Istanbul, Türkiye','Buenos Aires, Argentina','Copenhagen, Denmark','Bali, Indonesia','Prague, Czechia','Doha, Qatar','Nairobi, Kenya','Amsterdam, Netherlands','Muscat, Oman','New York City, USA','Rome, Italy','Colombo, Sri Lanka','Tbilisi, Georgia','Bangkok, Thailand','Paris, France','Kathmandu, Nepal','Dubai, UAE','Oslo, Norway','Mexico City, Mexico','Singapore','Edinburgh, Scotland','Vienna, Austria','Kuala Lumpur, Malaysia','Athens, Greece','Zanzibar, Tanzania','Manila, Philippines','Stockholm, Sweden','Budapest, Hungary','Dublin, Ireland','Abu Dhabi, UAE','Bergen, Norway','Granada, Spain','Hanoi, Vietnam','Santiago, Chile','Lucerne, Switzerland','Cairo, Egypt','Melbourne, Australia','Tallinn, Estonia','Antalya, Türkiye','Kochi, India','San Francisco, USA','Florence, Italy','Kigali, Rwanda','Warsaw, Poland','Salzburg, Austria','Phuket, Thailand','Amman, Jordan','Lima, Peru','Bruges, Belgium','Fes, Morocco','Baku, Azerbaijan'];
+let bag=[];
+function nextPlace(){if(!bag.length){bag=places.slice();for(let i=bag.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()}
+ $('onlineBtn').addEventListener('click',()=>{
+   $('companyPicker').style.display='block';
+   $('meetingResult').innerHTML='<div class="label">ONLINE MEETING</div><div class="big">Choose a company.</div><div class="hint">Select an organisation and create a meeting entry.</div>';
+ });
+ $('showMeetingBtn').addEventListener('click',()=>{
+   let company=$('companySelect').value;
+   let today=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+   $('meetingResult').innerHTML='<div class="label">NOVA · ONLINE MEETING</div><div class="big">Meeting with '+safe(company)+'.</div><div class="hint">DATE: '+safe(today.toUpperCase())+'<br>MODE: ONLINE<br>STATUS: DEMO ENTRY · NOT A CONFIRMED COMPANY MEETING</div>';
+ });
+ $('offlineBtn').addEventListener('click',()=>{
+   $('companyPicker').style.display='none';
+   let p=nextPlace();
+   $('meetingResult').innerHTML='<div class="label">YOUR RANDOM OFFLINE LOCATION</div><div class="big">'+safe(p)+'</div><div class="hint">LOCATION SELECTED · NO FIXED TIME</div><br><button class="action outline" id="anotherPlace">PICK ANOTHER PLACE ↻</button>';
+   $('anotherPlace').addEventListener('click',()=> $('offlineBtn').click());
+ });
+$('calculateBtn').addEventListener('click',()=>{let av=$('startTime').value,bv=$('endTime').value;if(!av||!bv){$('timeResult').textContent='Please select both start and end times.';return}let a=new Date(av),b=new Date(bv),secs=Math.floor((b-a)/1000);if(!Number.isFinite(secs)||secs<0){$('timeResult').textContent='End time must be after start time.';return}let h=Math.floor(secs/3600),m=Math.floor(secs%3600/60),s=secs%60;$('timeResult').innerHTML='<div class="label">TOTAL TIME</div><div class="big">'+h+'h '+m+'m '+s+'s</div><b>'+secs.toLocaleString()+' total seconds</b><br><span class="hint">You spent '+h+' hours, '+m+' minutes and '+s+' seconds.</span>'});
+$('convertBtn').addEventListener('click',async()=>{let amount=Number($('inrAmount').value),code=$('targetCurrency').value;if(!Number.isFinite(amount)||amount<0){$('currencyResult').textContent='Enter a valid amount.';return}let btn=$('convertBtn');btn.disabled=true;btn.textContent='LOADING…';$('currencyResult').textContent='Getting the latest available rate…';try{let response=await fetch('https://open.er-api.com/v6/latest/INR');if(!response.ok)throw Error('Network error');let data=await response.json();if(data.result!=='success'||!data.rates||!data.rates[code])throw Error('Rate unavailable');let rate=data.rates[code],value=amount*rate;$('currencyResult').innerHTML='<div class="label">CONVERTED VALUE</div><div class="big">'+new Intl.NumberFormat(undefined,{style:'currency',currency:code,maximumFractionDigits:4}).format(value)+'</div><div class="hint">₹'+amount.toLocaleString('en-IN')+' × '+rate.toFixed(6)+' '+code+' per INR<br>Rate updated: '+safe(data.time_last_update_utc||'Latest available')+'</div>'}catch(err){$('currencyResult').textContent='Live rates could not load. Check your internet connection and try again.'}finally{btn.disabled=false;btn.textContent='CONVERT ↗'}});
+$('dailyNote').textContent=['Make today count.','Build something meaningful.','One step closer.','Stay curious.','Your next chapter starts today.'][new Date().getDate()%5];
+})();
+</script>
+</body></html>
